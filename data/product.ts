@@ -69,6 +69,32 @@ export const PRODUCT: Product = {
       sizes: ['90C', '95C', '95D'],
     },
   ],
+  details: [
+    {
+      id: 'matieres',
+      title: 'Matières et entretien',
+      body:
+        'Dentelle de Calais 82 % polyamide, 18 % élasthanne. Doublure de bonnet en tulle. ' +
+        'Lavage à la main à 30 °C, sans assouplissant, séchage à plat. Pas de sèche-linge : ' +
+        "la chaleur détend l'élasthanne et le bonnet perd sa tenue.",
+    },
+    {
+      id: 'coupe',
+      title: 'Coupe et taille',
+      body:
+        "L'ensemble taille normalement. Dos ajustable sur trois rangs, bretelles réglables et " +
+        'amovibles. Entre deux tours de dos, prenez le plus petit : les agrafes offrent quatre ' +
+        'centimètres de réglage.',
+    },
+    {
+      id: 'livraison',
+      title: 'Livraison et retours',
+      body:
+        'Expédition sous 48 heures ouvrées, livraison en France métropolitaine en 2 à 4 jours. ' +
+        'Retour gratuit sous 30 jours, hors articles portés : pour des raisons d’hygiène, la ' +
+        'culotte doit conserver sa bande de protection.',
+    },
+  ],
   rating: 4.7,
   reviewCount: 128,
 };

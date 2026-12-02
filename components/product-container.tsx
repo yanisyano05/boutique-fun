@@ -9,6 +9,12 @@ import {
 } from '@/features/product/price';
 import { ProductGallery } from '@/features/product/product-gallery';
 import { badgeVariants } from './ui/badge';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from './ui/accordion';
 import { Activity } from 'react';
 import { ProductRating } from '@/features/product/product-rating';
 import { ProductSizes } from '@/features/product/product-sizes';
@@ -72,10 +78,6 @@ export function ProductContainer() {
                 subject="cet ensemble"
               />
             </Activity>
-
-            <p className="text-base leading-relaxed text-muted-foreground max-w-prose">
-              {PRODUCT.description}
-            </p>
           </div>
 
           <Separator />
@@ -152,6 +154,28 @@ export function ProductContainer() {
               <HeartIcon aria-hidden="true" />
             </Button>
           </div>
+
+          <Accordion type="single" collapsible defaultValue="description">
+            <AccordionItem value="description">
+              <AccordionTrigger className="text-base">
+                Description
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground leading-relaxed">
+                {PRODUCT.description}
+              </AccordionContent>
+            </AccordionItem>
+
+            {PRODUCT.details.map((detail) => (
+              <AccordionItem key={detail.id} value={detail.id}>
+                <AccordionTrigger className="text-base">
+                  {detail.title}
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  {detail.body}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </div>
     </main>

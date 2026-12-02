@@ -48,9 +48,11 @@ types/product.ts        # interfaces Product et ProductColor
 - Images : hôtes autorisés dans `next.config.ts` → `images.unsplash.com`, `m.media-amazon.com`,
   `images.pexels.com`. Ajouter un `remotePatterns` avant d'utiliser un autre hôte.
 - pnpm exclusivement. `sharp` et `unrs-resolver` sont déclarés dans `pnpm.onlyBuiltDependencies`.
-- **`shadcn add --overwrite` écrase `lib/utils.ts`** avec la version amont actuelle
-  (`export { cn } from "cn"`, + paquet npm `cn`). Après chaque installation depuis un registry :
-  `git checkout -- lib/utils.ts && pnpm remove cn`. Détail dans la note de la feature produit.
+- **Le CLI shadcn tire le paquet npm `cn`** à chaque installation, et son item `utils` vaut
+  désormais `export { cn } from "cn"`. Deux conséquences : `--overwrite` écrase `lib/utils.ts`,
+  et un composant généré peut importer `cn` depuis `"cn"` au lieu de `@/lib/utils`. Après chaque
+  installation : `git checkout -- lib/utils.ts`, recâbler les imports `from "cn"`, `pnpm remove cn`.
+  Détail dans la note de la feature produit.
 - Règles globales applicables : `~/.claude/rules/` (code-style, nextjs, frontend,
   defensive-programming). Non recopiées ici volontairement — un projet jouet n'a pas à
   dupliquer sept fichiers de règles.

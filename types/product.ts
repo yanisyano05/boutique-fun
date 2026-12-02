@@ -10,6 +10,13 @@ export interface ProductColor {
   sizes: string[];
 }
 
+/** Une section repliable sous la fiche : matières, coupe, livraison… */
+export interface ProductDetail {
+  id: string;
+  title: string;
+  body: string;
+}
+
 export interface Product {
   id: string;
   brand: string;
@@ -26,6 +33,8 @@ export interface Product {
   locale: string;
   sizes: string[];
   colors: ProductColor[];
+  /** Sections repliables affichées sous la fiche, en plus de la description. */
+  details: ProductDetail[];
   rating?: number;
   reviewCount?: number;
 }

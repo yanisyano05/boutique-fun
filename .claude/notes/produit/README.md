@@ -36,7 +36,10 @@ n'existe derrière.
 | `features/product/product-sizes.tsx` | Grille de tailles, état disponible/indisponible. |
 | `features/product/product-colors.tsx` | Pastilles de coloris. |
 | `components/systaliko-ui/product-carousel.tsx` | Carrousel tiers (contexte, slides, vignettes). |
-| `components/systaliko-ui/rating-stars.tsx` | Étoiles de notation tierces. |
+| `components/systaliko-ui/rating-stars.tsx` | Étoiles tierces. **Plus importé** depuis la barre de note du 2026-12-02. |
+| `features/product/product-rating.tsx` | Barre de note : fond `bg-muted`, icône flamme animée, note et avis. |
+| `components/ui/flame.tsx` | Icône animée lucide-animated, pilotée par `ref` depuis la barre de note. |
+| `components/ui/accordion.tsx` | Accordéon shadcn — description et détails produit. Import `cn` recâblé, voir plus bas. |
 | `components/ui/scroll-area.tsx` | ScrollArea Fluid Functionalism (saveur Radix) — code tiers, ne pas réécrire. |
 | `lib/omit.ts`, `lib/shape-context.tsx`, `hooks/use-touch-primary.tsx` | Dépendances du ScrollArea, installées par le registry. |
 
@@ -65,6 +68,36 @@ Trois décisions prises à l'installation, à reproduire si on réinstalle :
    (clsx + tailwind-merge) est conservé, et le paquet `cn` a été retiré. À refaire après tout
    `--overwrite` : `git checkout -- lib/utils.ts && pnpm remove cn`.
 3. **Correctif du pouce vendoré dans `app/globals.css`.** Voir ci-dessous.
+
+### Accordéon : import `cn` recâblé
+
+`pnpm dlx shadcn@latest add accordion` (2026-12-02) a généré
+`components/ui/accordion.tsx` avec `import { cn } from "cn"`, soit le paquet npm. Le projet
+garde son `cn` maison, donc l'import a été recâblé sur `@/lib/utils` et le paquet retiré.
+**À refaire après toute réinstallation de l'accordéon**, sinon le build casse sur un module
+introuvable. L'installation a aussi ajouté le paquet parapluie `radix-ui` (et non un
+`@radix-ui/react-accordion` isolé) : c'est ce que le composant importe, on ne le change pas.
+
+### Barre de note et pastille de coloris
+
+- La note n'est plus rendue en étoiles mais en barre : `features/product/product-rating.tsx`.
+  Le tracé de l'icône se dessine une fois à l'affichage et se rejoue au survol de la barre.
+  `useReducedMotion()` coupe les deux — le projet n'a pas de `MotionConfig` à la racine, donc
+  chaque composant animé doit gérer lui-même la préférence système.
+- `ProductColor.swatch` porte la teinte réelle du tissu en hexadécimal. La pastille utilise un
+  `style` inline : c'est une couleur de **donnée**, aucune classe Tailwind ni token de thème ne
+  peut la porter. Seule exception admise à la règle « pas de style inline » du projet.
+- Les photos étant des mises en scène, la pastille est le seul endroit où la teinte est lisible.
+
+### Description et détails : `PRODUCT.details`
+
+La description et les sections « Matières et entretien », « Coupe et taille », « Livraison et
+retours » vivent dans `data/product.ts` et sont rendues dans un accordéon placé **après les
+boutons d'action**, en bas de colonne. `PRODUCT.description` reste un champ à part : il sert
+aussi la `metadata` de `app/layout.tsx`. Les sections supplémentaires sont dans
+`PRODUCT.details`, typées `ProductDetail`.
+
+L'accordéon est en `type="single" collapsible`, premier panneau ouvert par défaut.
 
 ### Correctif du pouce de scrollbar (vérifié au navigateur)
 
@@ -143,9 +176,11 @@ Sans gravité aujourd'hui, listés pour ne pas les redécouvrir.
 ## Contenu et visuel
 
 - **Les images sont des mises en scène, pas des packshots.** Flat-lay avec café, livres et
-  cosmétiques autour du produit. Conséquence : les pastilles de coloris sont peu lisibles, on
+  cosmétiques autour du produit. Conséquence : les vignettes de coloris sont peu lisibles, on
   distingue mal « Bordeaux » de « Cannelle ». Arbitré comme acceptable le 2026-12-02. Le
-  correctif est côté `data/product.ts`, pas côté code.
+  correctif est côté `data/product.ts`, pas côté code. **Atténué** le même jour par la pastille
+  `ProductColor.swatch`, mais elle n'accompagne que le nom du coloris actif : les quatre
+  vignettes du sélecteur restent des photos.
 - **Aucune bascule de thème sombre** alors que `app/globals.css` définit un bloc `.dark` complet.
   Rien ne pose jamais la classe `dark`, donc ces tokens sont morts.
 - **`public/` contient encore les SVG de create-next-app** : `file.svg`, `globe.svg`, `next.svg`,
@@ -160,6 +195,8 @@ Sans gravité aujourd'hui, listés pour ne pas les redécouvrir.
   `handleMouse`, que `ProductProvider` ne consomme pas. État et handler inutilisés.
 - **Code mort dans `components/systaliko-ui/product-carousel.tsx`** : `ProductImage` est exporté
   mais jamais importé nulle part.
+- **`components/systaliko-ui/rating-stars.tsx` n'est plus importé** depuis que la barre de note
+  a remplacé les étoiles, le 2026-12-02. Fichier conservé, mais plus rien ne l'utilise.
 - **`role="button"` redondant** sur un vrai `<button>` dans `product-sizes.tsx:32`. L'attribut
   ARIA répète le rôle natif.
 - **Assertion non nulle** `PRODUCT.rating!` dans `product-container.tsx:69`. Elle est protégée
