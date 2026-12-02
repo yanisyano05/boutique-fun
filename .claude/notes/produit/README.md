@@ -37,10 +37,49 @@ n'existe derrière.
 | `features/product/product-colors.tsx` | Pastilles de coloris. |
 | `components/systaliko-ui/product-carousel.tsx` | Carrousel tiers (contexte, slides, vignettes). |
 | `components/systaliko-ui/rating-stars.tsx` | Étoiles de notation tierces. |
+| `components/ui/scroll-area.tsx` | ScrollArea Fluid Functionalism (saveur Radix) — code tiers, ne pas réécrire. |
+| `lib/omit.ts`, `lib/shape-context.tsx`, `hooks/use-touch-primary.tsx` | Dépendances du ScrollArea, installées par le registry. |
 
 ## Endpoints API
 
 Aucun. Les données sont statiques, importées à la compilation.
+
+## Notes importantes
+
+### Rail de vignettes : ScrollArea Fluid Functionalism
+
+Le rail horizontal du mobile utilise le ScrollArea de Fluid Functionalism, installé le
+2026-12-02 par URL :
+
+```bash
+pnpm dlx shadcn@latest add "https://www.fluidfunctionalism.com/r/scroll-area.json" --overwrite
+```
+
+Trois décisions prises à l'installation, à reproduire si on réinstalle :
+
+1. **Saveur Radix, pas Base UI.** Le projet dépend déjà de `@radix-ui/*`. La saveur Base UI
+   (`/r/base/scroll-area.json`) aurait ajouté un second moteur de primitives pour le même
+   composant. Les deux saveurs visent le même chemin cible, donc on n'en mélange jamais deux.
+2. **`lib/utils.ts` restauré après coup.** Le registry dépend de l'item `utils` de shadcn, qui
+   vaut aujourd'hui `export { cn } from "cn"` et tire le paquet npm `cn`. Notre `cn` maison
+   (clsx + tailwind-merge) est conservé, et le paquet `cn` a été retiré. À refaire après tout
+   `--overwrite` : `git checkout -- lib/utils.ts && pnpm remove cn`.
+3. **Correctif du pouce vendoré dans `app/globals.css`.** Voir ci-dessous.
+
+### Correctif du pouce de scrollbar (vérifié au navigateur)
+
+Radix ne définit que la variable CSS de l'axe actif — `--radix-scroll-area-thumb-width` sur une
+barre horizontale, `--radix-scroll-area-thumb-height` sur une verticale — alors que son `style`
+inline pose toujours les deux. La dimension manquante retombe sur `auto`, donc **0 px**, et les
+classes `h-1` / `w-1` du composant perdent contre le style inline. Mesuré sur la page :
+`thumbComputedHeight: "0px"` — le pouce était invisible.
+
+Quatre règles en fin de `app/globals.css` reprennent la main avec `!important`, sans toucher au
+fichier du registry : le correctif survit donc à un `shadcn add ... --overwrite`. Valeurs reprises
+telles quelles du composant : 4 px au repos, 6 px au survol.
+
+Si le pouce redevient invisible après une mise à jour du registry, vérifier d'abord que ces règles
+sont toujours en bas de `globals.css`.
 
 ---
 

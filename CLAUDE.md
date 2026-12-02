@@ -15,6 +15,7 @@ Repris du template public `YoucefBnm/ecommerce-product-template` (historique git
 | UI | React 19.2.1, Tailwind CSS v4, shadcn/ui (style `new-york`, base `neutral`) |
 | Animation | `motion` 12 |
 | Registry tiers | `@systaliko-ui` → `https://systaliko-ui.vercel.app/r/{name}.json` |
+| Scrollbars | Fluid Functionalism, saveur **Radix**, installé par URL (`/r/scroll-area.json`) |
 | Package manager | pnpm 10 (Node 24) |
 
 Palette : **tokens shadcn neutres d'origine**, aucune couleur de marque. Décision assumée,
@@ -47,6 +48,9 @@ types/product.ts        # interfaces Product et ProductColor
 - Images : hôtes autorisés dans `next.config.ts` → `images.unsplash.com`, `m.media-amazon.com`,
   `images.pexels.com`. Ajouter un `remotePatterns` avant d'utiliser un autre hôte.
 - pnpm exclusivement. `sharp` et `unrs-resolver` sont déclarés dans `pnpm.onlyBuiltDependencies`.
+- **`shadcn add --overwrite` écrase `lib/utils.ts`** avec la version amont actuelle
+  (`export { cn } from "cn"`, + paquet npm `cn`). Après chaque installation depuis un registry :
+  `git checkout -- lib/utils.ts && pnpm remove cn`. Détail dans la note de la feature produit.
 - Règles globales applicables : `~/.claude/rules/` (code-style, nextjs, frontend,
   defensive-programming). Non recopiées ici volontairement — un projet jouet n'a pas à
   dupliquer sept fichiers de règles.

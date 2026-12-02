@@ -7,6 +7,7 @@ import {
   ProductCarouselWrapper,
 } from '../../components/systaliko-ui/product-carousel';
 import Image from 'next/image';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface ProductGalleryProps extends React.ComponentProps<'div'> {
   productImages: string[];
@@ -26,46 +27,52 @@ export function ProductGallery({
         id="product-carousel"
         className="flex flex-col-reverse gap-4 md:flex-row md:items-start"
       >
-        <div
-          className="flex flex-row md:flex-col items-start justify-start gap-2 overflow-x-auto md:overflow-visible pb-1 md:pb-0 shrink-0"
-          role="tablist"
-          aria-label={
-            productName
-              ? `Miniatures du produit ${productName}`
-              : 'Miniatures du produit'
-          }
+        <ScrollArea
+          orientation="horizontal"
+          viewportClassName="scroll-fade-x"
+          className="w-full shrink-0 md:w-auto"
         >
-          {productImages.map((imageUrl, index) => (
-            <ProductCarouselThumbnail
-              key={imageUrl}
-              layoutId={layoutId}
-              index={index}
-              className="relative size-14 shrink-0 inline-flex justify-center items-center rounded after:bg-primary/5 after:absolute after:inset-0"
-              activeLayoutClassName="w-[calc(100%+6px)] h-[calc(100%+6px)]"
-              id={`${layoutId}-thumb-${index}`}
-              aria-label={
-                productName
-                  ? `${productName}, photo ${index + 1}`
-                  : `Photo ${index + 1}`
-              }
-              aria-controls={`${layoutId}-panel-${index}`}
-            >
-              <div className="relative size-full">
-                <Image
-                  src={imageUrl}
-                  sizes="56px"
-                  fill
-                  className="object-cover rounded-sm"
-                  alt={
-                    productName
-                      ? `${productName}, miniature ${index + 1}`
-                      : `Miniature ${index + 1}`
-                  }
-                />
-              </div>
-            </ProductCarouselThumbnail>
-          ))}
-        </div>
+          <div
+            className="flex w-max flex-row items-start justify-start gap-2 px-1 pt-1 pb-3 md:w-auto md:flex-col md:pb-1"
+            role="tablist"
+            aria-label={
+              productName
+                ? `Miniatures du produit ${productName}`
+                : 'Miniatures du produit'
+            }
+          >
+            {productImages.map((imageUrl, index) => (
+              <ProductCarouselThumbnail
+                key={imageUrl}
+                layoutId={layoutId}
+                index={index}
+                className="relative size-14 shrink-0 inline-flex justify-center items-center rounded after:bg-primary/5 after:absolute after:inset-0"
+                activeLayoutClassName="w-[calc(100%+6px)] h-[calc(100%+6px)]"
+                id={`${layoutId}-thumb-${index}`}
+                aria-label={
+                  productName
+                    ? `${productName}, photo ${index + 1}`
+                    : `Photo ${index + 1}`
+                }
+                aria-controls={`${layoutId}-panel-${index}`}
+              >
+                <div className="relative size-full">
+                  <Image
+                    src={imageUrl}
+                    sizes="56px"
+                    fill
+                    className="object-cover rounded-sm"
+                    alt={
+                      productName
+                        ? `${productName}, miniature ${index + 1}`
+                        : `Miniature ${index + 1}`
+                    }
+                  />
+                </div>
+              </ProductCarouselThumbnail>
+            ))}
+          </div>
+        </ScrollArea>
         <ProductCarouselWrapper className="rounded overflow-hidden flex-1 min-w-0">
           {productImages.map((imageUrl, index) => (
             <ProductCarouselSlide
