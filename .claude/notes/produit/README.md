@@ -40,6 +40,7 @@ n'existe derrière.
 | `features/product/product-rating.tsx` | Barre de note : fond `bg-muted`, icône flamme animée, note et avis. |
 | `components/ui/flame.tsx` | Icône animée lucide-animated, pilotée par `ref` depuis la barre de note. |
 | `components/ui/accordion.tsx` | Accordéon shadcn — description et détails produit. Import `cn` recâblé, voir plus bas. |
+| `components/ui/card.tsx` | Carte shadcn qui enveloppe l'accordéon. Import `cn` recâblé aussi. |
 | `components/ui/scroll-area.tsx` | ScrollArea Fluid Functionalism (saveur Radix) — code tiers, ne pas réécrire. |
 | `lib/omit.ts`, `lib/shape-context.tsx`, `hooks/use-touch-primary.tsx` | Dépendances du ScrollArea, installées par le registry. |
 
@@ -69,14 +70,15 @@ Trois décisions prises à l'installation, à reproduire si on réinstalle :
    `--overwrite` : `git checkout -- lib/utils.ts && pnpm remove cn`.
 3. **Correctif du pouce vendoré dans `app/globals.css`.** Voir ci-dessous.
 
-### Accordéon : import `cn` recâblé
+### Accordéon et carte : import `cn` recâblé
 
-`pnpm dlx shadcn@latest add accordion` (2026-12-02) a généré
-`components/ui/accordion.tsx` avec `import { cn } from "cn"`, soit le paquet npm. Le projet
-garde son `cn` maison, donc l'import a été recâblé sur `@/lib/utils` et le paquet retiré.
-**À refaire après toute réinstallation de l'accordéon**, sinon le build casse sur un module
-introuvable. L'installation a aussi ajouté le paquet parapluie `radix-ui` (et non un
-`@radix-ui/react-accordion` isolé) : c'est ce que le composant importe, on ne le change pas.
+`pnpm dlx shadcn@latest add accordion` puis `add card` (2026-12-02) ont généré
+`components/ui/accordion.tsx` et `components/ui/card.tsx` avec `import { cn } from "cn"`, soit
+le paquet npm. Le projet garde son `cn` maison, donc les deux imports ont été recâblés sur
+`@/lib/utils` et le paquet retiré. **À refaire après toute réinstallation de l'un des deux**,
+sinon le build casse sur un module introuvable. L'accordéon a aussi ajouté le paquet parapluie
+`radix-ui` (et non un `@radix-ui/react-accordion` isolé) : c'est ce que le composant importe,
+on ne le change pas.
 
 ### Barre de note et pastille de coloris
 
@@ -97,7 +99,8 @@ boutons d'action**, en bas de colonne. `PRODUCT.description` reste un champ à p
 aussi la `metadata` de `app/layout.tsx`. Les sections supplémentaires sont dans
 `PRODUCT.details`, typées `ProductDetail`.
 
-L'accordéon est en `type="single" collapsible`, premier panneau ouvert par défaut.
+L'accordéon est en `type="single" collapsible`, premier panneau ouvert par défaut, et il est
+enveloppé dans une `Card` avec `CardHeader` / `CardTitle` / `CardDescription`.
 
 ### Correctif du pouce de scrollbar (vérifié au navigateur)
 

@@ -15,6 +15,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from './ui/accordion';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from './ui/card';
 import { Activity } from 'react';
 import { ProductRating } from '@/features/product/product-rating';
 import { ProductSizes } from '@/features/product/product-sizes';
@@ -155,27 +162,38 @@ export function ProductContainer() {
             </Button>
           </div>
 
-          <Accordion type="single" collapsible defaultValue="description">
-            <AccordionItem value="description">
-              <AccordionTrigger className="text-base">
-                Description
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed">
-                {PRODUCT.description}
-              </AccordionContent>
-            </AccordionItem>
+          <Card>
+            <CardHeader>
+              <CardTitle>Détails du produit</CardTitle>
+              <CardDescription>
+                Composition, entretien, conseils de taille et conditions de
+                retour.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="single" collapsible defaultValue="description">
+                <AccordionItem value="description">
+                  <AccordionTrigger className="text-base">
+                    Description
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground leading-relaxed">
+                    {PRODUCT.description}
+                  </AccordionContent>
+                </AccordionItem>
 
-            {PRODUCT.details.map((detail) => (
-              <AccordionItem key={detail.id} value={detail.id}>
-                <AccordionTrigger className="text-base">
-                  {detail.title}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">
-                  {detail.body}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+                {PRODUCT.details.map((detail) => (
+                  <AccordionItem key={detail.id} value={detail.id}>
+                    <AccordionTrigger className="text-base">
+                      {detail.title}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground leading-relaxed">
+                      {detail.body}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </main>
