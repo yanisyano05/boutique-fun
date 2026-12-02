@@ -22,69 +22,105 @@ import { Button } from './ui/button';
 import { HeartIcon, ShoppingBagIcon } from 'lucide-react';
 
 export function ProductContainer() {
-  const { activeColor } = useProductContext();
+  const { activeColor, selectedSize } = useProductContext();
+  const color = PRODUCT.colors[activeColor];
+  const isSizeAvailable =
+    selectedSize !== undefined && color.sizes.includes(selectedSize);
 
   return (
-    <main className="container max-w-5xl mx-auto py-16 px-8">
-      <div className="md:w-4/5 mx-auto flex flex-wrap md:flex-nowrap gap-8 justify-center items-start">
+    <main className="container max-w-6xl mx-auto py-12 px-4 md:py-20 md:px-8">
+      <div className="grid gap-10 md:gap-12 md:grid-cols-[3fr_2fr] items-start">
         <ProductGallery
-          productImages={PRODUCT.colors[activeColor].imagesUrl}
-          className="min-w-2xs basis-full md:basis-2/3"
+          productImages={color.imagesUrl}
+          productName={`${PRODUCT.name} — ${color.color}`}
+          className="min-w-0"
           layoutId={PRODUCT.id}
         />
 
-        <div className="md:basis-1/3 space-y-12">
+        <div className="min-w-0 space-y-10">
           <div className="space-y-4">
-            <div>
+            <div className="space-y-1">
               <span className="text-muted-foreground text-sm">
-                Men Basketball shoes
+                {PRODUCT.brand} · {PRODUCT.category}
               </span>
-              <h1 className="text-3xl font-semibold">Air Jordan 1</h1>
+              <h1 className="text-3xl lg:text-4xl font-semibold tracking-tight">
+                {PRODUCT.name}
+              </h1>
             </div>
+
             <Price
               className="tabular-nums tracking-tighter space-x-2"
-              amount={1999}
-              compareAt={2499}
-              currency="USD"
+              amount={PRODUCT.price}
+              compareAt={PRODUCT.compareAtPrice ?? null}
+              currency={PRODUCT.currency}
+              locale={PRODUCT.locale}
             >
-              <PriceCurrent className="font-semibold" />
+              <PriceCurrent className="text-2xl font-semibold" />
               <PriceCompareAt className="text-sm line-through text-muted-foreground" />
               <PriceSavings
-                className={`${badgeVariants({ variant: 'outline' })} text-emerald-500 bg-emerald-100 border-none`}
+                className={`${badgeVariants({ variant: 'outline' })} text-emerald-700 bg-emerald-100 border-none`}
               >
-                Save
+                Économie
               </PriceSavings>
             </Price>
+
             <Activity mode={PRODUCT.rating ? 'visible' : 'hidden'}>
-              <RatingStars rating={PRODUCT.rating!} />
+              <div className="flex items-center gap-2">
+                <RatingStars rating={PRODUCT.rating!} />
+                <span className="text-sm text-muted-foreground">
+                  {PRODUCT.rating?.toLocaleString(PRODUCT.locale)} / 5
+                  {PRODUCT.reviewCount
+                    ? ` · ${PRODUCT.reviewCount} avis`
+                    : null}
+                </span>
+              </div>
             </Activity>
+
+            <p className="text-base leading-relaxed text-muted-foreground max-w-prose">
+              {PRODUCT.description}
+            </p>
           </div>
-          <Separator className="my-4" />
-          <div className="space-y-2">
-            <h2 className="text-xl font-semibold">Select Size</h2>
+
+          <Separator />
+
+          <div className="space-y-3">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-medium">Choisir une taille</h2>
+              <span className="text-sm text-muted-foreground">
+                {color.sizes.length} disponible
+                {color.sizes.length > 1 ? 's' : ''}
+              </span>
+            </div>
             <ProductSizes
               allSizes={PRODUCT.sizes}
-              activeItemSizes={PRODUCT.colors[activeColor].sizes}
+              activeItemSizes={color.sizes}
             />
           </div>
 
-          <div className="space-y-2">
-            <h2 className="text-xl font-semibold">Select Color</h2>
+          <div className="space-y-3">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-medium">Choisir un coloris</h2>
+              <span className="text-sm text-muted-foreground">
+                {color.color}
+              </span>
+            </div>
 
             <ProductColorsWrap id={PRODUCT.id}>
-              {PRODUCT.colors.map((color, index) => (
+              {PRODUCT.colors.map((item, index) => (
                 <ProductColorTrigger
                   className="size-16"
                   index={index}
-                  key={color.id}
+                  key={item.id}
+                  aria-label={`Coloris ${item.color}`}
+                  title={item.color}
                 >
                   <div className="relative size-full">
                     <Image
-                      src={color.imagesUrl[0]}
-                      sizes="(max-width: 100px) 100px, 80px"
+                      src={item.imagesUrl[0]}
+                      sizes="64px"
                       fill
-                      className="relative inline-block align-middle mx-auto w-full h-auto max-h-full object-contain"
-                      alt={`product color "${color.color}"`}
+                      className="object-cover rounded-sm"
+                      alt={`${PRODUCT.name}, coloris ${item.color}`}
                     />
                   </div>
                 </ProductColorTrigger>
@@ -92,16 +128,24 @@ export function ProductContainer() {
             </ProductColorsWrap>
           </div>
 
-          <div className="space-y-4">
-            <Button size="lg" className="w-full py-6 rounded-full">
-              Add to cart <ShoppingBagIcon />
+          <div className="space-y-3">
+            <Button
+              size="lg"
+              className="w-full py-6 rounded-full"
+              disabled={!isSizeAvailable}
+            >
+              {isSizeAvailable
+                ? `Ajouter au panier · ${selectedSize}`
+                : 'Choisissez une taille'}
+              <ShoppingBagIcon aria-hidden="true" />
             </Button>
             <Button
-              variant={'outline'}
+              variant="outline"
               size="lg"
               className="w-full py-6 rounded-full"
             >
-              Favorites <HeartIcon />
+              Ajouter aux favoris
+              <HeartIcon aria-hidden="true" />
             </Button>
           </div>
         </div>

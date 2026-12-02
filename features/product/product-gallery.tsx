@@ -24,15 +24,15 @@ export function ProductGallery({
     <div {...props}>
       <ProductCarousel
         id="product-carousel"
-        className=" flex gap-4 items-start"
+        className="flex flex-col-reverse gap-4 md:flex-row md:items-start"
       >
         <div
-          className="flex flex-col items-start justify-start gap-2"
+          className="flex flex-row md:flex-col items-start justify-start gap-2 overflow-x-auto md:overflow-visible pb-1 md:pb-0 shrink-0"
           role="tablist"
           aria-label={
             productName
-              ? `${productName} image thumbnails`
-              : 'Product image thumbnails'
+              ? `Miniatures du produit ${productName}`
+              : 'Miniatures du produit'
           }
         >
           {productImages.map((imageUrl, index) => (
@@ -40,33 +40,33 @@ export function ProductGallery({
               key={imageUrl}
               layoutId={layoutId}
               index={index}
-              className="relative size-14 inline-flex justify-center items-center rounded after:bg-primary/5 after:absolute after:inset-0"
+              className="relative size-14 shrink-0 inline-flex justify-center items-center rounded after:bg-primary/5 after:absolute after:inset-0"
               activeLayoutClassName="w-[calc(100%+6px)] h-[calc(100%+6px)]"
               id={`${layoutId}-thumb-${index}`}
               aria-label={
                 productName
-                  ? `${productName} image ${index + 1}`
-                  : `Image ${index + 1}`
+                  ? `${productName}, photo ${index + 1}`
+                  : `Photo ${index + 1}`
               }
               aria-controls={`${layoutId}-panel-${index}`}
             >
-              <div className="relative size-10/12 mx-auto">
+              <div className="relative size-full">
                 <Image
                   src={imageUrl}
-                  sizes="(max-width: 100px) 100px, 80px"
+                  sizes="56px"
                   fill
-                  className="relative inline-block align-middle mx-auto w-full h-auto max-h-full object-contain"
+                  className="object-cover rounded-sm"
                   alt={
                     productName
-                      ? `${productName} thumbnail ${index + 1}`
-                      : `Product thumbnail ${index + 1}`
+                      ? `${productName}, miniature ${index + 1}`
+                      : `Miniature ${index + 1}`
                   }
                 />
               </div>
             </ProductCarouselThumbnail>
           ))}
         </div>
-        <ProductCarouselWrapper className="rounded overflow-hidden">
+        <ProductCarouselWrapper className="rounded overflow-hidden flex-1 min-w-0">
           {productImages.map((imageUrl, index) => (
             <ProductCarouselSlide
               key={imageUrl}
@@ -79,13 +79,13 @@ export function ProductGallery({
               <Image
                 src={imageUrl}
                 fill
-                className="object-contain mx-auto max-w-11/12 max-h-full"
+                className="object-cover"
                 alt={
                   productName
-                    ? `${productName} image ${index + 1}`
-                    : `Product image ${index + 1}`
+                    ? `${productName}, photo ${index + 1}`
+                    : `Photo ${index + 1}`
                 }
-                sizes="(min-width: 280px) 700px, 100vw"
+                sizes="(min-width: 768px) 700px, 100vw"
                 priority={index === 0}
               />
             </ProductCarouselSlide>

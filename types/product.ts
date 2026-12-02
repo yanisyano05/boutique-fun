@@ -7,12 +7,20 @@ export interface ProductColor {
 
 export interface Product {
   id: string;
-  gender: 'men' | 'women';
-  sport: string;
   brand: string;
   name: string;
+  category: string;
+  description: string;
+  /** Prix en centimes : <Price amount> attend des unités mineures, pas des euros. */
   price: number;
+  /** Prix barré en centimes. Omis quand le produit n'est pas en promotion. */
+  compareAtPrice?: number;
+  /** Code ISO 4217, ex. 'EUR'. */
+  currency: string;
+  /** Locale BCP 47 utilisée pour le formatage monétaire, ex. 'fr-FR'. */
+  locale: string;
   sizes: string[];
   colors: ProductColor[];
   rating?: number;
+  reviewCount?: number;
 }
