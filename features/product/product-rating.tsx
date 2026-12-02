@@ -53,8 +53,10 @@ export function ProductRating({
           {rating.toLocaleString(locale)}
         </span>{' '}
         pour {subject}
+        {/* text-foreground/65 et non text-muted-foreground : sur bg-muted ce
+            dernier tombe à 4,35:1, sous le seuil AA de 4,5:1. */}
         {reviewCount ? (
-          <span className="text-muted-foreground">
+          <span className="text-foreground/65">
             {' · '}
             {reviewCount.toLocaleString(locale)} avis
           </span>

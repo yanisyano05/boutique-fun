@@ -46,7 +46,7 @@ export function ProductContainer() {
         <ProductGallery
           productImages={color.imagesUrl}
           productName={`${PRODUCT.name} — ${color.color}`}
-          className="min-w-0"
+          className="min-w-0 md:sticky md:top-8 md:self-start"
           layoutId={PRODUCT.id}
         />
 
@@ -162,10 +162,12 @@ export function ProductContainer() {
             </Button>
           </div>
 
-          <Card>
+          <Card className="bg-muted">
             <CardHeader>
               <CardTitle>Détails du produit</CardTitle>
-              <CardDescription>
+              {/* text-foreground/65 et non text-muted-foreground : sur le gris
+                  de la carte ce dernier tombe à 4,35:1, sous le seuil AA. */}
+              <CardDescription className="text-foreground/65">
                 Composition, entretien, conseils de taille et conditions de
                 retour.
               </CardDescription>
@@ -176,7 +178,7 @@ export function ProductContainer() {
                   <AccordionTrigger className="text-base">
                     Description
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed">
+                  <AccordionContent className="leading-relaxed text-foreground/65">
                     {PRODUCT.description}
                   </AccordionContent>
                 </AccordionItem>
@@ -186,7 +188,7 @@ export function ProductContainer() {
                     <AccordionTrigger className="text-base">
                       {detail.title}
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground leading-relaxed">
+                    <AccordionContent className="leading-relaxed text-foreground/65">
                       {detail.body}
                     </AccordionContent>
                   </AccordionItem>

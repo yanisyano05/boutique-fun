@@ -102,6 +102,27 @@ aussi la `metadata` de `app/layout.tsx`. Les sections supplémentaires sont dans
 L'accordéon est en `type="single" collapsible`, premier panneau ouvert par défaut, et il est
 enveloppé dans une `Card` avec `CardHeader` / `CardTitle` / `CardDescription`.
 
+### Galerie collante au défilement
+
+Depuis que la colonne droite est longue, la galerie porte
+`md:sticky md:top-8 md:self-start` : l'image et son rail de vignettes restent visibles pendant
+qu'on fait défiler les détails. Vérifié : le haut de la galerie se fige à 32 px du bord et ne
+bouge plus jusqu'au bas de page.
+
+Deux conditions à ne pas casser : aucun ancêtre ne doit passer en `overflow` autre que
+`visible`, sinon le `sticky` est silencieusement neutralisé ; et la grille garde `items-start`,
+sans quoi la colonne s'étire sur toute la hauteur et il n'y a plus rien à faire coller.
+
+**Limite connue** : la galerie mesure 544 px de haut à 1440 px de large. Sur une fenêtre plus
+courte que 576 px, son bas est coupé et reste inaccessible. Aucun garde-fou n'est posé.
+
+### Contraste sur les fonds gris
+
+`text-muted-foreground` passe tout juste AA sur blanc (4,57:1) mais tombe à **4,35:1** sur
+`bg-muted` (`rgb(245,245,245)`), donc sous le seuil de 4,5:1. Partout où un texte secondaire est
+posé sur `bg-muted` — barre de note, description de la carte, corps des panneaux — il utilise
+`text-foreground/65`, mesuré à **6,04:1**. Ne pas remettre `text-muted-foreground` sur ces fonds.
+
 ### Correctif du pouce de scrollbar (vérifié au navigateur)
 
 Radix ne définit que la variable CSS de l'axe actif — `--radix-scroll-area-thumb-width` sur une
