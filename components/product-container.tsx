@@ -10,7 +10,7 @@ import {
 import { ProductGallery } from '@/features/product/product-gallery';
 import { badgeVariants } from './ui/badge';
 import { Activity } from 'react';
-import { RatingStars } from './systaliko-ui/rating-stars';
+import { ProductRating } from '@/features/product/product-rating';
 import { ProductSizes } from '@/features/product/product-sizes';
 import {
   ProductColorsWrap,
@@ -65,15 +65,12 @@ export function ProductContainer() {
             </Price>
 
             <Activity mode={PRODUCT.rating ? 'visible' : 'hidden'}>
-              <div className="flex items-center gap-2">
-                <RatingStars rating={PRODUCT.rating!} />
-                <span className="text-sm text-muted-foreground">
-                  {PRODUCT.rating?.toLocaleString(PRODUCT.locale)} / 5
-                  {PRODUCT.reviewCount
-                    ? ` · ${PRODUCT.reviewCount} avis`
-                    : null}
-                </span>
-              </div>
+              <ProductRating
+                rating={PRODUCT.rating ?? 0}
+                reviewCount={PRODUCT.reviewCount}
+                locale={PRODUCT.locale}
+                subject="cet ensemble"
+              />
             </Activity>
 
             <p className="text-base leading-relaxed text-muted-foreground max-w-prose">
@@ -100,7 +97,14 @@ export function ProductContainer() {
           <div className="space-y-3">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="text-xl font-medium">Choisir un coloris</h2>
-              <span className="text-sm text-muted-foreground">
+              <span className="flex items-center gap-2 text-sm text-muted-foreground">
+                {/* Teinte produit : valeur de donnée, pas un token de thème —
+                    aucune classe Tailwind ne peut la porter. */}
+                <span
+                  aria-hidden="true"
+                  className="size-3 shrink-0 rounded-full border border-border"
+                  style={{ backgroundColor: color.swatch }}
+                />
                 {color.color}
               </span>
             </div>

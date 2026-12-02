@@ -20,6 +20,7 @@ export const PRODUCT: Product = {
     {
       id: 'aurore-noir-nuit',
       color: 'Noir nuit',
+      swatch: '#15131A',
       imagesUrl: [
         pexels(9162887),
         pexels(6675841),
@@ -33,6 +34,7 @@ export const PRODUCT: Product = {
     {
       id: 'aurore-bordeaux',
       color: 'Bordeaux',
+      swatch: '#6B1F2E',
       imagesUrl: [
         pexels(6675831),
         pexels(9111565),
@@ -44,6 +46,7 @@ export const PRODUCT: Product = {
     {
       id: 'aurore-creme-poudre',
       color: 'Crème poudré',
+      swatch: '#EADFD3',
       imagesUrl: [
         pexels(9162889),
         pexels(10457194),
@@ -56,6 +59,7 @@ export const PRODUCT: Product = {
     {
       id: 'aurore-cannelle',
       color: 'Cannelle',
+      swatch: '#A8683C',
       imagesUrl: [
         pexels(10457213),
         pexels(6794048),

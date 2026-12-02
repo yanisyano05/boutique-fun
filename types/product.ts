@@ -1,6 +1,11 @@
 export interface ProductColor {
   id: string;
   color: string;
+  /**
+   * Teinte réelle du tissu, en hexadécimal, pour la pastille de coloris.
+   * Les photos sont des mises en scène : on ne peut pas en déduire la couleur.
+   */
+  swatch: string;
   imagesUrl: string[];
   sizes: string[];
 }
