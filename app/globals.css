@@ -337,3 +337,47 @@
   [data-slot='scroll-area-thumb'] {
   width: 0.375rem !important;
 }
+
+/* ---------------------------------------------------------------------------
+   Transition de vue entre la grille de la boutique et la fiche produit.
+   Valeurs relevées sur demo.yournextstore.com : 450 ms, cubic-bezier(0.2, 0, 0, 1)
+   et un flou de 2 px au milieu du trajet.
+
+   `view-transition-class` demande Chrome 125+. Sans lui, les deux éléments portent
+   quand même le même nom : le navigateur joue sa transition par défaut, plus courte.
+   --------------------------------------------------------------------------- */
+
+/* Posée sur la carte cliquée seulement, le temps de la transition : deux éléments
+   avec le même `view-transition-name` font échouer la transition entière. */
+.vt-fiche-media {
+  view-transition-name: fiche-media;
+  view-transition-class: morph;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*.morph) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-image-pair(*.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes via-blur {
+  40% {
+    filter: blur(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -73,7 +73,7 @@ export function ProductGallery({
             ))}
           </div>
         </ScrollArea>
-        <ProductCarouselWrapper className="rounded overflow-hidden flex-1 min-w-0">
+        <ProductCarouselWrapper className="rounded overflow-hidden flex-1 min-w-0 [view-transition-class:morph] [view-transition-name:fiche-media]">
           {productImages.map((imageUrl, index) => (
             <ProductCarouselSlide
               key={imageUrl}
