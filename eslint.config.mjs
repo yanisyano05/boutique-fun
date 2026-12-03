@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Code de registry, non réécrit : `filter-grid.tsx` (@interior) écrit dans une ref
+    // pendant le rendu, ce que `react-hooks/refs` refuse. Référence conservée telle quelle,
+    // ses animations ont été reportées dans features/catalog/.
+    "components/interior/**",
   ]),
 ]);
 
