@@ -111,14 +111,14 @@ export function Price({
     if (range.min === range.max) {
       return (
         <span {...props}>
-          <span className="sr-only">Price: </span>
+          <span className="sr-only">Prix : </span>
           {format(range.min)}
         </span>
       );
     }
     return (
       <span {...props}>
-        <span className="sr-only">Price range: </span>
+        <span className="sr-only">Fourchette de prix : </span>
         {format(range.min)}&nbsp;–&nbsp;{format(range.max)}
       </span>
     );
@@ -128,15 +128,15 @@ export function Price({
   if (amount == null) {
     return (
       <span aria-hidden={false} {...props}>
-        <span className="sr-only">Price not available</span>
+        <span className="sr-only">Prix indisponible</span>
       </span>
     );
   }
   if (amount === 0) {
     return (
       <span {...props}>
-        <span className="sr-only">Free</span>
-        Free
+        <span className="sr-only">Gratuit</span>
+        Gratuit
       </span>
     );
   }
@@ -163,7 +163,7 @@ export function PriceCurrent({ ...props }: React.ComponentProps<'span'>) {
   const { amount, currency, locale } = usePriceContext();
   return (
     <span {...props}>
-      <span className="sr-only">Price: </span>
+      <span className="sr-only">Prix : </span>
       {format(amount, currency, locale)}
     </span>
   );
@@ -173,7 +173,7 @@ export function PriceCompareAt({ ...props }: React.ComponentProps<'span'>) {
   const { compareAt, currency, locale } = usePriceContext();
   return (
     <span {...props}>
-      <span className="sr-only">Old Price: </span>
+      <span className="sr-only">Ancien prix : </span>
       {format(compareAt!, currency, locale)}
     </span>
   );
@@ -186,7 +186,7 @@ export function PriceSavings({
   const { savingsPercent } = usePriceContext();
   return (
     <span aria-hidden="true" {...props}>
-      <span className="sr-only">Save: </span>
+      <span className="sr-only">Économie : </span>
       {children} {savingsPercent}%
     </span>
   );
