@@ -2,7 +2,7 @@
 
 ## Description
 
-Page produit unique d'une boutique de lingerie fictive. Elle affiche une galerie d'images,
+Page produit unique d'une boutique de maroquinerie fictive. Elle affiche une galerie d'images,
 un sélecteur de coloris, un sélecteur de tailles avec gestion des indisponibilités, le prix
 en euros avec prix barré, la note et les avis. Le bouton panier est décoratif : aucun panier
 n'existe derrière.
@@ -18,6 +18,11 @@ n'existe derrière.
   existe mais pas dans ce coloris.
 - Le CTA panier est `disabled` tant que `selectedSize` n'appartient pas aux tailles du coloris
   actif. Ce garde est dans `product-container.tsx` (`isSizeAvailable`).
+- **Les libellés qui dépendent de la nature du produit sont en dur dans `product-container.tsx`** :
+  « Choisir un format », « Choisissez un format », la description de la carte de détails et le
+  `subject` de la barre de note. Ils ne sont pas du contenu au sens de `data/product.ts`, mais
+  changer de produit impose de les relire. `PRODUCT.sizes` porte ici des diagonales
+  d'ordinateur (13", 15", 16"), pas des tailles de vêtement.
 - Les composants de `components/systaliko-ui/` viennent d'un registry tiers. On ne les réécrit
   pas, on les surcharge par `className` depuis l'appelant.
 
@@ -29,9 +34,9 @@ n'existe derrière.
 | `app/layout.tsx` | `lang="fr"`, metadata construite depuis `PRODUCT`. |
 | `components/product-container.tsx` | Mise en page de la fiche, grid `3fr 2fr` au-delà de 768 px. |
 | `context/product.tsx` | État partagé : `activeColor`, `selectedSize`. |
-| `data/product.ts` | Contenu : Ensemble Aurore, 4 coloris, 6 tailles, images Pexels. |
+| `data/product.ts` | Contenu : Sac à dos Marceau, 4 coloris, 3 formats (13", 15", 16"), images Pexels et Unsplash. |
 | `types/product.ts` | Interfaces `Product` et `ProductColor`. |
-| `features/product/price.tsx` | Formatage monétaire via `Intl.NumberFormat`, unités mineures. |
+| `features/product/price.tsx` | Formatage monétaire via `Intl.NumberFormat`, unités mineures. Prix **fixe** : l'animation de montant est réservée au panier. Libellés `sr-only` traduits le 2026-12-03. |
 | `features/product/product-gallery.tsx` | Galerie et rail de vignettes responsive. |
 | `features/product/product-sizes.tsx` | Grille de tailles, état disponible/indisponible. |
 | `features/product/product-colors.tsx` | Pastilles de coloris. |
@@ -199,12 +204,13 @@ Sans gravité aujourd'hui, listés pour ne pas les redécouvrir.
 
 ## Contenu et visuel
 
-- **Les images sont des mises en scène, pas des packshots.** Flat-lay avec café, livres et
-  cosmétiques autour du produit. Conséquence : les vignettes de coloris sont peu lisibles, on
-  distingue mal « Bordeaux » de « Cannelle ». Arbitré comme acceptable le 2026-12-02. Le
-  correctif est côté `data/product.ts`, pas côté code. **Atténué** le même jour par la pastille
-  `ProductColor.swatch`, mais elle n'accompagne que le nom du coloris actif : les quatre
-  vignettes du sélecteur restent des photos.
+- **Les quatre coloris viennent de deux banques d'images et ne montrent pas le même sac.**
+  Noir et Bordeaux sont des packshots studio Unsplash (le même sac sous plusieurs angles),
+  Cognac des photos Pexels en extérieur, Kaki un sac en toile cirée à renforts de cuir, donc
+  pas le même matériau que les trois autres — ce que la section « Matières » assume
+  explicitement. Aucune banque gratuite ne propose un produit unique décliné en quatre teintes.
+  Correctif côté `data/product.ts` le jour où de vraies photos arrivent, pas côté code. La
+  pastille `ProductColor.swatch` porte la teinte réelle et n'accompagne que le coloris actif.
 - **Aucune bascule de thème sombre** alors que `app/globals.css` définit un bloc `.dark` complet.
   Rien ne pose jamais la classe `dark`, donc ces tokens sont morts.
 - **`public/` contient encore les SVG de create-next-app** : `file.svg`, `globe.svg`, `next.svg`,
