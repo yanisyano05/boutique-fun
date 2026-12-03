@@ -82,16 +82,16 @@ export function ProductContainer() {
                 rating={PRODUCT.rating ?? 0}
                 reviewCount={PRODUCT.reviewCount}
                 locale={PRODUCT.locale}
-                subject="cet ensemble"
+                subject="ce sac"
               />
             </Activity>
           </div>
 
-          <Separator />
+          {/* <Separator /> */}
 
           <div className="space-y-3">
             <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-xl font-medium">Choisir une taille</h2>
+              <h2 className="text-xl font-medium">Choisir un format</h2>
               <span className="text-sm text-muted-foreground">
                 {color.sizes.length} disponible
                 {color.sizes.length > 1 ? 's' : ''}
@@ -149,7 +149,7 @@ export function ProductContainer() {
             >
               {isSizeAvailable
                 ? `Ajouter au panier · ${selectedSize}`
-                : 'Choisissez une taille'}
+                : 'Choisissez un format'}
               <ShoppingBagIcon aria-hidden="true" />
             </Button>
             <Button
@@ -168,8 +168,7 @@ export function ProductContainer() {
               {/* text-foreground/65 et non text-muted-foreground : sur le gris
                   de la carte ce dernier tombe à 4,35:1, sous le seuil AA. */}
               <CardDescription className="text-foreground/65">
-                Composition, entretien, conseils de taille et conditions de
-                retour.
+                Composition, entretien, capacité et conditions de retour.
               </CardDescription>
             </CardHeader>
             <CardContent>

@@ -1,72 +1,67 @@
 import type { Product } from '@/types/product';
-
-const pexels = (id: number) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
+import { pexels, unsplash } from '@/lib/stock-photos';
 
 export const PRODUCT: Product = {
-  id: 'ensemble-aurore',
-  brand: 'Dentellemoi',
-  name: 'Ensemble Aurore',
-  category: 'Ensemble soutien-gorge et culotte',
+  id: 'sac-a-dos-marceau',
+  brand: 'Atelier Bastide',
+  name: 'Sac à dos Marceau',
+  category: 'Sac à dos en cuir pleine fleur',
   description:
-    'Dentelle de Calais rebrodée, armatures gainées et dos ajustable sur trois rangs. ' +
-    'Le bonnet est doublé de tulle pour un maintien net sans rembourrage.',
-  price: 8900,
-  compareAtPrice: 11900,
+    'Cuir pleine fleur à tannage végétal, cousu point sellier sur les zones de tension. ' +
+    'Dos matelassé, compartiment ordinateur suspendu et ouverture zippée sur toute la hauteur.',
+  price: 24900,
+  compareAtPrice: 29900,
   currency: 'EUR',
   locale: 'fr-FR',
-  sizes: ['85A', '85B', '90B', '90C', '95C', '95D'],
+  sizes: ['13"', '15"', '16"'],
   colors: [
     {
-      id: 'aurore-noir-nuit',
-      color: 'Noir nuit',
-      swatch: '#15131A',
+      id: 'marceau-cognac',
+      color: 'Cognac',
+      swatch: '#8A5A2B',
       imagesUrl: [
-        pexels(9162887),
-        pexels(6675841),
-        pexels(6675834),
-        pexels(6675844),
-        pexels(6675851),
-        pexels(6675842),
+        pexels(17426951),
+        pexels(17426948),
+        pexels(12032822),
+        pexels(17426950),
       ],
-      sizes: ['85A', '85B', '90B', '90C', '95C', '95D'],
+      sizes: ['13"', '15"', '16"'],
     },
     {
-      id: 'aurore-bordeaux',
+      id: 'marceau-noir',
+      color: 'Noir',
+      swatch: '#16161A',
+      imagesUrl: [
+        unsplash('1622560481979-f5b0174242a0'),
+        unsplash('1642375352724-8b523c67b8be'),
+        unsplash('1668954443591-ea2072a6b4b0'),
+        unsplash('1541267732407-8f72c182cf11'),
+      ],
+      sizes: ['13"', '15"', '16"'],
+    },
+    {
+      id: 'marceau-bordeaux',
       color: 'Bordeaux',
-      swatch: '#6B1F2E',
+      swatch: '#7C3340',
       imagesUrl: [
-        pexels(6675831),
-        pexels(9111565),
-        pexels(9162886),
-        pexels(6675839),
+        unsplash('1622560480605-d83c853bc5c3'),
+        unsplash('1622560480654-d96214fdc887'),
+        unsplash('1622560257067-108402fcedc0'),
+        unsplash('1622560482379-c9813322e95a'),
       ],
-      sizes: ['85B', '90B', '90C', '95C'],
+      sizes: ['13"', '15"'],
     },
     {
-      id: 'aurore-creme-poudre',
-      color: 'Crème poudré',
-      swatch: '#EADFD3',
+      id: 'marceau-kaki',
+      color: 'Kaki toile cirée',
+      swatch: '#6B6E55',
       imagesUrl: [
-        pexels(9162889),
-        pexels(10457194),
-        pexels(4998010),
-        pexels(5405606),
-        pexels(5405607),
+        unsplash('1577733975197-3b950ca5cabe'),
+        unsplash('1577733966973-d680bffd2e80'),
+        pexels(9630186),
+        pexels(25860811),
       ],
-      sizes: ['85A', '85B', '90B'],
-    },
-    {
-      id: 'aurore-cannelle',
-      color: 'Cannelle',
-      swatch: '#A8683C',
-      imagesUrl: [
-        pexels(10457213),
-        pexels(6794048),
-        pexels(4314754),
-        pexels(4374510),
-      ],
-      sizes: ['90C', '95C', '95D'],
+      sizes: ['15"', '16"'],
     },
   ],
   details: [
@@ -74,27 +69,27 @@ export const PRODUCT: Product = {
       id: 'matieres',
       title: 'Matières et entretien',
       body:
-        'Dentelle de Calais 82 % polyamide, 18 % élasthanne. Doublure de bonnet en tulle. ' +
-        'Lavage à la main à 30 °C, sans assouplissant, séchage à plat. Pas de sèche-linge : ' +
-        "la chaleur détend l'élasthanne et le bonnet perd sa tenue.",
+        'Cuir de vachette pleine fleur 1,6 mm, tannage végétal, doublure en coton recyclé, ' +
+        'fermetures laiton. Le coloris Kaki est en toile cirée 18 oz à renforts de cuir. ' +
+        'Nourrir le cuir deux fois par an ; la toile cirée se brosse à sec, jamais en machine.',
     },
     {
-      id: 'coupe',
-      title: 'Coupe et taille',
+      id: 'format',
+      title: 'Format et capacité',
       body:
-        "L'ensemble taille normalement. Dos ajustable sur trois rangs, bretelles réglables et " +
-        'amovibles. Entre deux tours de dos, prenez le plus petit : les agrafes offrent quatre ' +
-        'centimètres de réglage.',
+        '22 litres, 44 × 30 × 14 cm, 1,3 kg à vide. Le format annoncé est la diagonale ' +
+        "d'ordinateur que le compartiment suspendu accepte : 13, 15 ou 16 pouces. " +
+        'Deux poches intérieures plates, une poche arrière zippée contre le dos.',
     },
     {
       id: 'livraison',
       title: 'Livraison et retours',
       body:
         'Expédition sous 48 heures ouvrées, livraison en France métropolitaine en 2 à 4 jours. ' +
-        'Retour gratuit sous 30 jours, hors articles portés : pour des raisons d’hygiène, la ' +
-        'culotte doit conserver sa bande de protection.',
+        'Retour gratuit sous 30 jours si le sac n’a pas été chargé. Coutures et fermetures ' +
+        'garanties 5 ans, réparation en atelier avant remplacement.',
     },
   ],
-  rating: 4.7,
-  reviewCount: 128,
+  rating: 4.6,
+  reviewCount: 212,
 };
